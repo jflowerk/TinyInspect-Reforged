@@ -34,10 +34,13 @@ local function GetItemLevelFrame(self, category)
     if (not self.ItemLevelFrame) then
         local fontAdjust = GetLocale():sub(1,2) == "zh" and 0 or -3
         local anchor, w, h = self.IconBorder or self, self:GetSize()
+        w, h = tonumber(w) or 0, tonumber(h) or 0
         local ww, hh = anchor:GetSize()
+        ww, hh = tonumber(ww) or 0, tonumber(hh) or 0
         if (ww == 0 or hh == 0) then
             anchor = self.Icon or self.icon or self
             w, h = anchor:GetSize()
+            w, h = tonumber(w) or 0, tonumber(h) or 0
         else
             w, h = min(w, ww), min(h, hh)
         end
