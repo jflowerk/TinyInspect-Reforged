@@ -12,10 +12,13 @@ local function SetItemAngularBorderScheduled(button, quality, itemIDOrLink)
         onExecute = function(self)
             if (not self.button.angularFrame) then
                 local anchor, w, h = self.button.IconBorder or self.button, self.button:GetSize()
+                w, h = tonumber(w) or 0, tonumber(h) or 0
                 local ww, hh = anchor:GetSize()
+                ww, hh = tonumber(ww) or 0, tonumber(hh) or 0
                 if (ww == 0 or hh == 0) then
                     anchor = self.button.Icon or self.button.icon or self.button
                     w, h = anchor:GetSize()
+                    w, h = tonumber(w) or 0, tonumber(h) or 0
                 else
                     w, h = min(w, ww), min(h, hh)
                 end
